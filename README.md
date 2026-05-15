@@ -1,17 +1,80 @@
-# russian-text-quality
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<img src="docs/images/banner.svg" alt="russian-text-quality — Claude Code skill catching Russian-language bugs in code" width="900"/>
+
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Release](https://img.shields.io/github/v/release/Anic888/russian-text-quality?include_prereleases&sort=semver)](https://github.com/Anic888/russian-text-quality/releases)
 [![Stars](https://img.shields.io/github/stars/Anic888/russian-text-quality?style=flat)](https://github.com/Anic888/russian-text-quality/stargazers)
 [![Issues](https://img.shields.io/github/issues/Anic888/russian-text-quality)](https://github.com/Anic888/russian-text-quality/issues)
 [![Discussions](https://img.shields.io/github/discussions/Anic888/russian-text-quality)](https://github.com/Anic888/russian-text-quality/discussions)
-[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-8A2BE2)](https://docs.claude.com/en/docs/claude-code)
-[![i18n](https://img.shields.io/badge/i18n-i18next_|_ICU_|_vue--i18n-blue)](#what-it-checks)
-[![CLDR](https://img.shields.io/badge/CLDR-plural_rules-green)](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)
+[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-8A2BE2.svg)](https://docs.claude.com/en/docs/claude-code)
+[![i18n](https://img.shields.io/badge/i18n-i18next_|_ICU_|_vue--i18n-blue.svg)](#what-it-checks)
+[![CLDR](https://img.shields.io/badge/CLDR-plural_rules-10b981.svg)](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)
 
-A Claude Code skill that catches Russian-language bugs in code that general linters and LLMs consistently miss: broken pluralization in i18n locale files, case-agreement bugs in string concatenation, terminology drift, transliterated identifiers, and inconsistent language mixing.
+**Code-aware Russian bug detection that linters and LLMs consistently miss.**
+
+</div>
+
+---
+
+## Why this exists
+
+LLMs are confident about Russian. They will gladly translate, refactor, and merge locale files — and they will silently ship broken pluralization, accusative-vs-nominative concatenation, and `polzovatel`-style transliterated identifiers, because none of those are syntax errors. General linters don't catch them either.
+
+This skill catches them. It runs only when a project actually contains Russian content (10+ Cyrillic chars), uses deterministic detection (no LLM guesswork), and explains every finding in English so non-Russian-speaking reviewers can act on it.
 
 **Code-aware, not prose-focused.** If you want a Russian prose/typography reviewer, install [talkstream/ru-text](https://github.com/talkstream/ru-text) alongside this skill — they complement each other.
+
+---
+
+## What's inside
+
+```mermaid
+flowchart LR
+    subgraph In["📝 Input"]
+        Code["src/**/*.{ts,tsx,vue}"]
+        Locale["locales/ru.{json,yml,po}"]
+    end
+
+    subgraph Guard["🛡 Activation guard"]
+        Scan["Cyrillic char count"]
+    end
+
+    subgraph Engine["🔬 Detection engine"]
+        Plural["#1 Plural structure<br/>CLDR rules"]
+        Drift["#2 Terminology drift"]
+        Case["#3 Case agreement"]
+        Mix["#4 Language mixing"]
+        Translit["#5 Transliteration"]
+    end
+
+    subgraph Out["📋 Report"]
+        Err["Errors"]
+        Warn["Warnings"]
+        Info["Info"]
+    end
+
+    Code & Locale --> Scan
+    Scan -->|"≥10 Cyrillic chars<br/>skip if not"| Engine
+    Plural --> Err
+    Drift --> Warn
+    Case --> Warn
+    Mix --> Warn
+    Translit --> Info
+
+    style Engine fill:#1e1a3a,color:#f5f0e6,stroke:#dc2626
+    style Out fill:#0c111d,color:#7dd3fc,stroke:#0ea5e9
+```
+
+<div align="center">
+  <img src="docs/images/detection-flow.svg" alt="Detection flow — activation guard, format detection, 5-rule check engine, sectioned report" width="800"/>
+  <br/>
+  <sub><i>Activation guard → format detector → 5 rules → sectioned English report.</i></sub>
+</div>
+
+---
+
+A Claude Code skill that catches Russian-language bugs in code that general linters and LLMs consistently miss: broken pluralization in i18n locale files, case-agreement bugs in string concatenation, terminology drift, transliterated identifiers, and inconsistent language mixing.
 
 ---
 

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="russian-text-quality — a Claude Code skill that catches Russian-language bugs in code">
+  <defs>
+    <linearGradient id="rtqBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#1e2030"/>
+    </linearGradient>
+    <linearGradient id="ruRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="codeGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="accentRtq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="50%" stop-color="#f5f0e6"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#rtqBg)"/>
+  <rect y="316" width="1200" height="4" fill="url(#accentRtq)"/>
+
+  <!-- Big Cyrillic letter with bug overlay -->
+  <g transform="translate(110,70)">
+    <!-- Background square -->
+    <rect width="200" height="200" rx="14" fill="#0c4a6e" opacity="0.4"/>
+    <!-- Cyrillic Я (mirrored R) -->
+    <text x="100" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="220" font-weight="900" fill="#f5f0e6">Я</text>
+    <!-- Red squiggle underline -->
+    <path d="M 30 188 Q 50 178 70 188 Q 90 198 110 188 Q 130 178 150 188 Q 170 198 190 188" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- Bug indicator -->
+    <g transform="translate(160,30)">
+      <circle r="24" fill="url(#ruRed)"/>
+      <text y="6" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="900" fill="#ffffff">!</text>
+    </g>
+  </g>
+
+  <!-- Mini code panel (right) -->
+  <g transform="translate(700,72)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect width="430" height="176" rx="10" fill="#0c111d" stroke="#1e2030"/>
+    <rect width="430" height="26" rx="10" fill="#161a28"/>
+    <rect y="16" width="430" height="10" fill="#161a28"/>
+    <circle cx="16" cy="13" r="4" fill="#ef4444"/>
+    <circle cx="32" cy="13" r="4" fill="#f59e0b"/>
+    <circle cx="48" cy="13" r="4" fill="#10b981"/>
+    <text x="215" y="17" text-anchor="middle" font-size="10" fill="#94a3b8">locales/ru.json</text>
+
+    <g font-size="13">
+      <text x="14" y="50"><tspan fill="#64748b">  </tspan><tspan fill="#94a3b8">"items_one"</tspan><tspan fill="#e5e7eb">: </tspan><tspan fill="#a3e635">"1 товар"</tspan><tspan fill="#e5e7eb">,</tspan></text>
+      <text x="14" y="74"><tspan fill="#64748b">  </tspan><tspan fill="#94a3b8">"items_other"</tspan><tspan fill="#e5e7eb">: </tspan><tspan fill="#a3e635">"{n} товаров"</tspan></text>
+      <!-- Missing pluralization line - highlighted -->
+      <rect x="8" y="84" width="414" height="22" fill="#7f1d1d" opacity="0.32"/>
+      <text x="14" y="100"><tspan fill="#fca5a5">  ✗ missing</tspan><tspan fill="#fecaca"> items_few · items_many (CLDR ru)</tspan></text>
+      <text x="14" y="124"><tspan fill="#64748b">  </tspan><tspan fill="#94a3b8">"button"</tspan><tspan fill="#e5e7eb">: </tspan><tspan fill="#a3e635">"Удалить ${name}?"</tspan></text>
+      <rect x="8" y="132" width="414" height="22" fill="#7c2d12" opacity="0.32"/>
+      <text x="14" y="148"><tspan fill="#fcd34d">  ⚠ accusative</tspan><tspan fill="#fde68a"> Удалить + nominative ${name}</tspan></text>
+      <text x="14" y="170"><tspan fill="#64748b">  </tspan><tspan fill="#94a3b8">"polzovatel"</tspan><tspan fill="#e5e7eb">: </tspan><tspan fill="#a3e635">"User"</tspan></text>
+    </g>
+  </g>
+
+  <!-- Typography (between) -->
+  <g transform="translate(370,108)" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif">
+    <text x="0" y="0" font-size="38" font-weight="800" fill="#f5f0e6" letter-spacing="-1">russian-text-quality</text>
+    <text x="0" y="30" font-size="14" font-weight="500" fill="#7dd3fc">Claude Code skill · catches Russian-language bugs</text>
+    <text x="0" y="50" font-size="13" fill="#94a3b8">general linters and LLMs consistently miss</text>
+
+    <!-- Pills -->
+    <g transform="translate(0,76)" font-size="11" font-weight="600">
+      <g>
+        <rect width="78" height="24" rx="12" fill="#7f1d1d" opacity="0.65" stroke="#dc2626"/>
+        <text x="39" y="16" text-anchor="middle" fill="#fecaca">CLDR ru</text>
+      </g>
+      <g transform="translate(86,0)">
+        <rect width="90" height="24" rx="12" fill="#1e3a8a" opacity="0.65" stroke="#3b82f6"/>
+        <text x="45" y="16" text-anchor="middle" fill="#bfdbfe">i18next · ICU</text>
+      </g>
+      <g transform="translate(184,0)">
+        <rect width="120" height="24" rx="12" fill="#14532d" opacity="0.65" stroke="#16a34a"/>
+        <text x="60" y="16" text-anchor="middle" fill="#bbf7d0">deterministic</text>
+      </g>
+    </g>
+  </g>
+</svg>
